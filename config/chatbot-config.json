@@ -1,0 +1,45 @@
+{
+  "models": {
+    "pro": {
+      "name": "gemini-3-pro-preview",
+      "displayName": "나노바나나 Pro",
+      "imageSize": "2K",
+      "description": "고품질 2K 이미지 생성"
+    },
+    "nanobanana": {
+      "name": "gemini-2.5-flash-image",
+      "displayName": "나노바나나",
+      "imageSize": "1K",
+      "description": "빠른 1K 이미지 생성"
+    }
+  },
+  "defaultModel": "nanobanana",
+  "generation": {
+    "temperature": 2.0,
+    "topK": 40,
+    "topP": 0.95,
+    "aspectRatio": "3:4",
+    "responseModalities": ["IMAGE", "TEXT"]
+  },
+  "aspectRatioOptions": [
+    { "value": "1:1", "label": "1:1 (정사각형)" },
+    { "value": "3:4", "label": "3:4 (세로)" },
+    { "value": "4:3", "label": "4:3 (가로)" },
+    { "value": "9:16", "label": "9:16 (세로 길게)" },
+    { "value": "16:9", "label": "16:9 (가로 길게)" }
+  ],
+  "imageSizeOptions": [
+    { "value": "1K", "label": "1K" },
+    { "value": "2K", "label": "2K" }
+  ],
+  "threads": {
+    "maxThreads": 5,
+    "defaultThreadName": "Thread"
+  },
+  "ui": {
+    "title": "Image Chatbot",
+    "placeholder": "이미지 생성 요청을 입력하세요...",
+    "emptyStateTitle": "이미지를 생성해보세요!",
+    "emptyStateDescription": "메시지를 입력하면 AI가 이미지를 생성합니다."
+  }
+}
