@@ -15,6 +15,7 @@ interface GenerateRequest {
     topP: number
     aspectRatio: string
     imageSize: string
+    responseModalities?: string[]
   }
   previousImageBase64: string | null
 }
@@ -57,27 +58,25 @@ export async function POST(request: NextRequest) {
 
     const ai = getGeminiInstance()
 
-    const generationConfig = {
-      temperature: config.temperature,
+    // Config에서 안전 설정 가져오기 및 매핑
+    const safetySettings = chatbotConfig.generation.safetySettings.map((setting) => ({
+      category: HarmCategory[setting.category as keyof typeof HarmCategory],
+      threshold: HarmBlockThreshold[setting.threshold as keyof typeof HarmBlockThreshold],
+    }))
+
+    let generationConfig: any = {
+      temperature: chatbotConfig.generation.temperature,
       responseModalities: chatbotConfig.generation.responseModalities,
-      safetySettings: [
-        {
-          category: HarmCategory.HARM_CATEGORY_HARASSMENT,
-          threshold: HarmBlockThreshold.BLOCK_NONE,
+      safetySettings,
+    }
+
+    if (modelType === 'pro') {
+      generationConfig = {
+        ...generationConfig,
+        imageConfig: {
+          imageSize: config.imageSize || '1K',
         },
-        {
-          category: HarmCategory.HARM_CATEGORY_HATE_SPEECH,
-          threshold: HarmBlockThreshold.BLOCK_NONE,
-        },
-        {
-          category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
-          threshold: HarmBlockThreshold.BLOCK_NONE,
-        },
-        {
-          category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
-          threshold: HarmBlockThreshold.BLOCK_NONE,
-        },
-      ],
+      }
     }
 
     // 컨텐츠 구성 - 이전 이미지가 있으면 함께 전송

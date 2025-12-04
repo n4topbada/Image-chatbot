@@ -19,18 +19,64 @@
     "topK": 40,
     "topP": 0.95,
     "aspectRatio": "3:4",
-    "responseModalities": ["IMAGE", "TEXT"]
+    "responseModalities": [
+      "IMAGE",
+      "TEXT"
+    ],
+    "safetySettings": [
+      {
+        "category": "HARM_CATEGORY_HARASSMENT",
+        "threshold": "BLOCK_NONE"
+      },
+      {
+        "category": "HARM_CATEGORY_HATE_SPEECH",
+        "threshold": "BLOCK_NONE"
+      },
+      {
+        "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+        "threshold": "BLOCK_NONE"
+      },
+      {
+        "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+        "threshold": "BLOCK_NONE"
+      }
+    ]
   },
   "aspectRatioOptions": [
-    { "value": "1:1", "label": "1:1 (정사각형)" },
-    { "value": "3:4", "label": "3:4 (세로)" },
-    { "value": "4:3", "label": "4:3 (가로)" },
-    { "value": "9:16", "label": "9:16 (세로 길게)" },
-    { "value": "16:9", "label": "16:9 (가로 길게)" }
+    {
+      "value": "1:1",
+      "label": "1:1 (정사각형)"
+    },
+    {
+      "value": "3:4",
+      "label": "3:4 (세로)"
+    },
+    {
+      "value": "4:3",
+      "label": "4:3 (가로)"
+    },
+    {
+      "value": "9:16",
+      "label": "9:16 (세로 길게)"
+    },
+    {
+      "value": "16:9",
+      "label": "16:9 (가로 길게)"
+    }
   ],
   "imageSizeOptions": [
-    { "value": "1K", "label": "1K" },
-    { "value": "2K", "label": "2K" }
+    {
+      "value": "1K",
+      "label": "1K"
+    },
+    {
+      "value": "2K",
+      "label": "2K"
+    },
+    {
+      "value": "4K",
+      "label": "4K"
+    }
   ],
   "threads": {
     "maxThreads": 5,
